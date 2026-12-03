@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00473b;
+  --color-primary-container: #1e5f52;
+  --color-primary-fixed: #afefde;
+  --color-primary-fixed-dim: #94d3c2;
+  --color-on-primary: #ffffff;
+  --color-on-primary-container: #98d6c6;
+  --color-surface: #f6faf6;
+  --color-surface-bright: #f6faf6;
+  --color-surface-dim: #d7dbd7;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0f5f1;
+  --color-surface-container: #ebefeb;
+  --color-surface-container-high: #e5e9e5;
+  --color-surface-container-highest: #dfe4e0;
+  --color-surface-variant: #dfe4e0;
+  --color-on-surface: #18222b;
+  --color-on-surface-variant: #3f4946;
+  --color-secondary: #53606b;
+  --color-secondary-container: #d3e1ef;
+  --color-tertiary: #5f3300;
+  --color-tertiary-container: #814700;
+  --color-outline: #707976;
+  --color-outline-variant: #bfc9c4;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+/* Purposeful Motion System */
+.motion-curve-standard {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.motion-curve-subtle {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hero Image Entrance */
+@keyframes heroImageReveal {
+  0% {
+    opacity: 0.88;
+    transform: scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-img-enter {
+  animation: heroImageReveal 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* FAQ Grid Accordion (Zero sliver / Zero gap leak when collapsed) */
+.accordion-grid-row {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  visibility: hidden;
+}
+
+.accordion-grid-row.open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.accordion-content-inner {
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 180ms ease 40ms;
+}
+
+.accordion-grid-row.open .accordion-content-inner {
+  opacity: 1;
+}
+
+/* Mobile Drawer Transition */
+#mobile-nav-menu {
+  transform-origin: top;
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
+}
+
+#mobile-nav-menu.drawer-hidden {
+  display: none;
+  transform: translateY(-8px);
+  opacity: 0;
+}
+
+#mobile-nav-menu.drawer-visible {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Modal Animation Transitions */
+#success-modal {
+  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#modal-container {
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 220ms ease;
+}
+
+#success-modal.modal-closed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#success-modal.modal-closed #modal-container {
+  transform: translateY(8px) scale(0.98);
+  opacity: 0;
+}
+
+#success-modal.modal-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#success-modal.modal-open #modal-container {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Validation slide feedback */
+.form-feedback-error {
+  animation: slideInError 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInError {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Strict Accessibility Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+
+  .accordion-grid-row {
+    transition: none !important;
+  }
+
+  .accordion-content-inner {
+    transition: none !important;
+  }
+
+  #mobile-nav-menu {
+    transition: none !important;
+  }
+
+  #success-modal,
+  #modal-container {
+    transition: none !important;
+  }
+}

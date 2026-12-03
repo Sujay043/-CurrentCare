@@ -1,0 +1,1070 @@
+
+# CURRENTCARE — COMPLETE FRONTEND, BACKEND & SEQUENTIAL INTEGRATION IMPLEMENTATION
+
+You are the authorized coding agent for the CurrentCare website.
+
+Your responsibility is to implement the requested changes in the actual GitHub repository, test them, and report the exact final configuration steps the user must perform.
+
+This is an existing website project. Do not treat it as a new project.
+
+## 1. Mandatory implementation order
+
+Follow this exact sequence. Do not implement all integrations simultaneously or skip stages.
+
+**STAGE 1 — FRONTEND REWORK**
+- Inspect and update the existing frontend.
+- Finalize the form, validation, submission states and Turnstile interaction.
+- Test the frontend before moving on.
+
+**STAGE 2 — BACKEND FOUNDATION**
+- Inspect the existing stack and implement the backend API, server-side validation, error handling and persistence/notification interfaces.
+- Do not integrate the three external providers yet.
+- Test the backend foundation before proceeding.
+
+**STAGE 3 — CLOUDFLARE TURNSTILE**
+- Implement Turnstile integration only.
+- Test its frontend-to-backend verification path.
+- Finish this integration stage before starting Supabase.
+
+**STAGE 4 — SUPABASE**
+- Implement the single-table database integration.
+- Test the database connection and persistence independently.
+- Finish this integration stage before starting Resend.
+
+**STAGE 5 — RESEND**
+- Implement the business notification integration.
+- Test email generation, sending and failure handling.
+
+**STAGE 6 — COMPLETE SYSTEM VERIFICATION**
+- Test the complete frontend → backend → Turnstile → validation → Supabase → Resend flow.
+- Verify the actual preview hostname and SQL file.
+- Produce the final report and manual configuration instructions.
+
+You may organize your internal work into smaller tasks, but preserve this exact implementation order. Do not combine provider implementations into one simultaneous integration task.
+
+Do not stop to ask the user to enter credentials between stages. Implement the integrations sequentially, prepare their exact configuration requirements, and report which live tests remain dependent on the user's final configuration.
+
+---
+
+## 2. First inspect the actual project
+
+Before modifying anything:
+
+1. Inspect the current GitHub repository, branch, file structure and latest changes.
+2. Inspect the existing Homepage and Service Request frontend.
+3. Inspect the current form types, validation, submission handler and UI states.
+4. Inspect package.json, existing dependencies, build configuration and available server entry points.
+5. Determine whether an actual backend already exists.
+6. Inspect the existing environment configuration and any integration code.
+7. Consult the CurrentCare Project Memory and the approved V10 design references.
+
+Repository:
+https://github.com/Sujay043/CurrentCare
+
+The actual repository determines the implementation state. Project Memory provides project decisions and scope. The approved V10 design artifacts determine the visual design.
+
+The existing project uses React, TypeScript and Vite. Express and tsx were previously observed as dependencies, but do not assume a working Express server already exists. Verify the current implementation before selecting or extending the backend architecture.
+
+Use the existing stack and conventions wherever possible. Do not introduce a new framework or unnecessary dependencies without a genuine technical reason.
+
+Do not modify the repository's existing project history, reset the project, or replace working functionality unnecessarily.
+
+## 3. Project scope — strictly preserve
+
+CurrentCare is a fictional electrical and home-repair business serving the Dallas–Fort Worth area in Texas.
+
+The website has exactly two pages:
+- Homepage
+- Service Request
+
+Preserve the approved V10 visual design, responsive behaviour, existing shared components and approved content.
+
+This task is a frontend functionality and form rework, not permission for an independent redesign.
+
+Exactly seven approved service cities:
+- Dallas
+- Fort Worth
+- Arlington
+- Plano
+- Irving
+- Frisco
+- Richardson
+
+The approved service categories are:
+- Electrical
+- Plumbing
+- Maintenance
+
+Do not add other cities, categories, services or business claims.
+
+Strict exclusions:
+- No customer accounts.
+- No authentication or authorization system.
+- No users table.
+- No custom admin dashboard.
+- No automatic appointment booking.
+- No payment processing, payment collection, Stripe or billing workflow.
+- No customer acknowledgement email.
+- No Calendly, CRM, n8n, GA4, Search Console or other integrations.
+- No additional website pages.
+
+The business manually reviews requests and contacts customers to arrange appointments. A preferred date and time are requests only, never confirmed appointments.
+
+Do not invent business contact details, reviews, licences, certifications, insurance or staff identities.
+
+---
+
+# STAGE 1 — FRONTEND REWORK
+
+## 4. Final Service Request form
+
+Update the existing form to use the following exact fields and validation requirements.
+
+| Field | Requirement |
+|---|---|
+| Request type | Required; visitor must explicitly select service or quote |
+| Full name | Required; minimum 5 characters after trimming; maximum 120 |
+| Phone | Required; exactly 10 numeric digits |
+| Email | Required; valid email format; maximum 254 characters |
+| Service category | Required; one approved category |
+| Description | Required; minimum 20 characters after trimming; maximum 3,000 |
+| Street address | Required; maximum 250 characters |
+| City | Required; exactly one of the seven approved cities |
+| ZIP Code | Required; exactly 5 numeric digits |
+| Preferred date | Required; strictly future date |
+| Preferred time window | Required; visitor must explicitly select an option |
+
+### Exact validation details
+
+**Request type**
+- Allowed values: `service`, `quote`.
+- Start with no selection.
+- Do not automatically select `service`.
+
+**Full name**
+- Trim leading and trailing whitespace.
+- Require at least five actual characters after trimming.
+- Enforce the 120-character maximum.
+
+**Phone**
+- Require exactly ten digits.
+- Do not accept an eleven-digit number or country code.
+- Ordinary formatting characters may be normalized before validation, but the final normalized value must contain exactly ten digits.
+- Store only the normalized ten-digit value.
+- Use an appropriate telephone input and mobile numeric keyboard.
+
+**Email**
+- Require a valid email format.
+- Do not use an excessively restrictive validation expression that rejects ordinary valid addresses.
+
+**Service category**
+- Allowed values: `electrical`, `plumbing`, `maintenance`.
+- Start with no selection.
+
+**Description**
+- Minimum 20 characters after trimming.
+- Maximum 3,000 characters.
+
+**Street address**
+- Required and non-empty after trimming.
+- Maximum 250 characters.
+
+**City**
+- Only the seven approved municipalities.
+- Do not introduce additional cities.
+
+**ZIP Code**
+- Exactly five numeric digits.
+- Use the standard five-digit US ZIP Code format, not six digits or ZIP+4.
+
+**Preferred date**
+- Must be strictly later than today's date in `America/Chicago`.
+- Today must be rejected.
+- Past dates must be rejected.
+- Set the date picker's minimum selectable date to tomorrow in the Dallas timezone.
+- Do not calculate the cutoff using the visitor's local timezone.
+- Enforce the same rule on the backend.
+
+**Preferred time window**
+- Allowed values:
+  - `flexible`
+  - `morning`
+  - `afternoon`
+  - `late_afternoon`
+- Start with no selection.
+- Do not automatically select `flexible`.
+- The visitor must explicitly choose an option.
+
+Use clear field-level validation messages. The frontend must provide useful error feedback and prevent invalid submissions.
+
+Frontend validation improves usability but is never a substitute for server-side validation.
+
+## 5. Replace the old verification checkbox
+
+The current `humanVerified` boolean is not real bot verification.
+
+Remove:
+- The manually checked human-verification checkbox.
+- The `humanVerified` boolean as a security mechanism.
+- Any simulated verification success.
+- Any frontend assumption that a visitor is verified simply because a checkbox was checked.
+
+Implement Cloudflare Turnstile in Stage 3.
+
+Required intended behaviour:
+
+1. The visitor fills out the form.
+2. The visitor presses Submit.
+3. Turnstile executes automatically.
+4. If verification succeeds without interaction, the submission continues without displaying a checkbox.
+5. If Cloudflare requires an interactive challenge, the Turnstile interaction appears and the visitor completes it.
+6. Only a valid server-verified token allows the request to proceed.
+
+Use Cloudflare Managed mode with the interaction-only appearance and execute-on-submit behaviour, using the supported Turnstile API for the selected widget.
+
+Important:
+- Do not use Invisible mode if it prevents the required interactive fallback.
+- Do not permanently display a checkbox.
+- Do not implement your own fake checkbox.
+- A network failure, expired token or invalid token is not automatically an interactive challenge. Handle those cases with a proper retry/error state.
+- Tokens must be treated as single-use and short-lived.
+- Reset or refresh the widget/token appropriately after failed or completed submissions.
+
+The frontend must receive the actual token from Turnstile and send it to the backend. Never send a boolean as proof of verification.
+
+## 6. Remove demo submission behaviour
+
+Remove the existing frontend-only demo submission flow, including:
+- Simulated success.
+- Simulated verification outcomes.
+- Simulated submission failure.
+- Artificial submission delays used to imitate a real request.
+- Preview-only success messages that imply a request was transmitted or stored.
+
+Connect the form to the actual backend endpoint implemented in Stage 2.
+
+The final UI must represent real backend outcomes.
+
+Keep the approved V10 visual design and existing page structure.
+
+Complete and test the frontend before moving to Stage 2.
+
+---
+
+# STAGE 2 — BACKEND FOUNDATION
+
+## 7. Backend architecture
+
+Inspect the existing project before selecting the implementation structure.
+
+Implement the smallest reliable server-side architecture compatible with the actual repository and Google AI Studio environment.
+
+The backend must:
+- Expose a clear HTTPS-compatible API.
+- Keep private credentials and provider calls on the server.
+- Validate request payloads server-side.
+- Return consistent HTTP status codes and response structures.
+- Handle malformed requests and unexpected failures safely.
+- Avoid exposing stack traces, credentials or provider internals to visitors.
+- Apply reasonable request-size limits and timeouts.
+- Prevent duplicate submissions through an idempotency mechanism.
+- Use safe request/correlation IDs for troubleshooting.
+- Avoid logging unnecessary customer personal data.
+
+Suggested endpoint:
+
+`POST /api/service-requests`
+
+Define and document the exact request and response contract. Ensure the frontend uses that same contract.
+
+The request must contain the form fields, a real `turnstileToken`, and an `idempotencyKey`.
+
+Do not accept `humanVerified` as a verification substitute.
+
+Generate one idempotency key per intended submission and reuse it when retrying the same submission. A genuinely new submission must receive a new key.
+
+If the same key is reused with conflicting request data, handle that safely rather than silently treating it as a different valid request.
+
+## 8. Required backend processing order
+
+The final request-processing sequence must be:
+
+**Cloudflare Turnstile verification → server-side form validation → Supabase persistence → Resend business notification.**
+
+Do not reorder the provider operations.
+
+A minimal request-body size/type guard may run before external verification to protect the server, but the defined business processing order must remain unchanged.
+
+Failure handling:
+
+**Turnstile failure**
+- Reject the submission.
+- Do not store it.
+- Do not send email.
+
+**Server validation failure**
+- Reject the submission.
+- Do not store it.
+- Do not send email.
+
+**Supabase failure**
+- Do not send email.
+- Return an appropriate safe error.
+- Do not falsely report that the request was saved.
+
+**Resend failure after successful Supabase persistence**
+- Preserve the stored request.
+- Do not delete or roll back the request.
+- Record the notification failure in the existing request row.
+- Do not pretend that the notification was sent.
+- Do not lose the customer's submission because of a downstream email failure.
+
+If the database save succeeds but email delivery fails, return a distinct saved-but-not-notified result to the frontend. Give the visitor truthful feedback without exposing raw provider errors or inventing contact details.
+
+Do not add a second table, queue table or custom notification-management system.
+
+---
+
+# STAGE 3 — CLOUDFLARE TURNSTILE INTEGRATION
+
+## 9. Turnstile configuration
+
+Implement this integration independently before starting Supabase.
+
+Use Cloudflare Turnstile Managed mode.
+
+Required behaviour:
+- Execute on form submission.
+- Keep the widget interaction hidden unless Cloudflare requires interaction.
+- Show the Cloudflare interactive challenge when required.
+- Obtain the actual verification token.
+- Send the token to the backend.
+- Verify it server-side using Cloudflare Siteverify.
+- Check the verification result, expected hostname and configured action where applicable.
+- Reject missing, invalid, expired or reused tokens.
+- Never trust a frontend verification result alone.
+
+Cloudflare tokens expire after five minutes and are single-use. Handle expiration and retries correctly.
+
+### Configuration classification
+
+The planned configuration names are:
+
+`VITE_TURNSTILE_SITE_KEY`
+- Public frontend configuration.
+- It is expected to be visible to the browser.
+- Never treat it as a private secret.
+
+`TURNSTILE_SECRET_KEY`
+- Private server-side credential.
+- Must never enter frontend code, browser bundles or client responses.
+
+Use the exact names above unless the actual hosting environment requires a different verified naming convention. If a change is necessary, report the exact replacement name and why.
+
+### Provider-side prerequisites
+
+The Cloudflare widget must be associated with the correct project and configured for the exact hostname used by the website preview.
+
+The user will manually add the exact preview hostname to the Cloudflare widget's allowed hostnames.
+
+Do not invent a hostname or assume that a generic wildcard is sufficient.
+
+The coding agent must obtain the actual hostname from the running preview and report it at the end.
+
+Do not claim live Turnstile verification is complete until the correct hostname and credentials are configured and an actual provider verification succeeds.
+
+### Turnstile testing
+
+Test separately:
+- Widget initialization.
+- Automatic verification path.
+- Interactive challenge path where the provider requires it.
+- Successful token acquisition.
+- Missing token.
+- Invalid token.
+- Expired token.
+- Reused token.
+- Wrong hostname.
+- Missing server secret.
+- Provider/network failure.
+
+Complete this integration stage before beginning Supabase.
+
+---
+
+# STAGE 4 — SUPABASE INTEGRATION
+
+## 10. Exactly one database table
+
+Use exactly one application-owned table:
+
+`public.service_requests`
+
+Absolute requirements:
+- No `users` table.
+- No customer accounts.
+- No Supabase Auth.
+- No authentication or authorization system for customers.
+- No `user_id` column.
+- No second application table.
+- No separate notification table.
+- No custom admin dashboard.
+
+The business will inspect submitted requests directly in Supabase.
+
+## 11. Exact table schema
+
+Create the following columns:
+
+| Column | PostgreSQL type | Rules and purpose |
+|---|---|---|
+| `id` | `uuid` | Primary key; generated automatically |
+| `idempotency_key` | `uuid` | Required and unique; duplicate-submission protection |
+| `created_at` | `timestamptz` | Required; default current timestamp |
+| `request_type` | `text` | Required; `service` or `quote` |
+| `full_name` | `varchar(120)` | Required; minimum 5 trimmed characters |
+| `phone` | `varchar(10)` | Required; exactly 10 numeric digits |
+| `email` | `varchar(254)` | Required; server-side email validation |
+| `service_category` | `text` | Required; `electrical`, `plumbing` or `maintenance` |
+| `description` | `varchar(3000)` | Required; minimum 20 trimmed characters |
+| `street_address` | `varchar(250)` | Required; non-empty |
+| `city` | `text` | Required; one of the seven approved cities |
+| `zip_code` | `varchar(5)` | Required; exactly 5 numeric digits |
+| `preferred_date` | `date` | Required; strictly future date |
+| `preferred_time_window` | `text` | Required; approved time-window value |
+| `notification_status` | `text` | Required; `pending`, `sent` or `failed`; default `pending` |
+| `notification_sent_at` | `timestamptz` | Nullable; set after successful Resend delivery |
+| `notification_error_code` | `varchar(60)` | Nullable; safe notification failure category |
+
+Use appropriate primary-key, uniqueness, NOT NULL, CHECK and other necessary constraints.
+
+The allowed values must be enforced at the database level where appropriate.
+
+The future-date rule must be enforced by the backend using `America/Chicago`. Do not use an unreliable dynamic `now()` CHECK constraint that could make previously stored rows invalid as time passes.
+
+Do not add columns that are not listed without first identifying a genuine technical necessity and reporting it.
+
+## 12. Supabase security and access
+
+- Enable Row Level Security on `public.service_requests`.
+- Do not create public access policies.
+- Do not grant anonymous browser access to customer records.
+- Do not connect the browser directly to the database.
+- Use the server-side Supabase secret credential for the backend operation.
+- Keep the secret key exclusively server-side.
+- Do not create Supabase Auth users or customer authentication.
+- Do not expose the secret key in Vite variables or browser bundles.
+
+The server-side secret key is an application credential, not a customer authentication system. RLS is a database protection boundary, not a reason to introduce customer accounts.
+
+Do not create extra tables, migrations that introduce extra tables, or unnecessary database objects.
+
+## 13. Exact SQL deliverable
+
+Create this exact file:
+
+`supabase/sql/001_create_service_requests.sql`
+
+The file must contain SQL only.
+
+It must:
+- Create `public.service_requests` only if it does not already exist.
+- Be safe to run more than once.
+- Never drop, replace, truncate or delete an existing table.
+- Never silently overwrite existing data.
+- Never automatically alter an existing incompatible table.
+- Include the necessary table constraints and RLS configuration.
+- Avoid creating any other application table.
+
+Use an idempotent creation approach such as `CREATE TABLE IF NOT EXISTS` or an equivalent safe conditional SQL block.
+
+If an existing table is found with an incompatible schema, stop and report the mismatch. Do not attempt to repair it by replacing or silently altering it.
+
+Before finalizing the file, inspect the SQL to ensure it is complete, executable in the Supabase SQL Editor and contains no Markdown, explanations, JSON, credentials or unrelated setup instructions.
+
+The user will manually open this exact file and execute its SQL in Supabase.
+
+
+## 14. Supabase configuration
+
+Use the following server-side configuration:
+
+`SUPABASE_URL`
+- Supabase project URL.
+- Used by the backend to connect to the correct project.
+
+`SUPABASE_SECRET_KEY`
+- Private server-side Supabase secret key.
+- Used exclusively by the backend.
+- Never expose it to the browser or frontend bundle.
+
+Use the current Supabase secret-key approach supported by the project. Do not introduce a deprecated service-role configuration unnecessarily.
+
+If the actual Supabase SDK or hosting environment requires a different configuration name, verify the requirement and report the exact name used.
+
+Never ask the user to paste credentials into ChatGPT.
+
+The user will enter the required configuration values through the hosting environment's supported secure configuration mechanism after implementation.
+
+## 15. Supabase persistence behaviour
+
+Implement the actual database persistence operation.
+
+The backend must:
+
+1. Receive the request only after successful Turnstile verification and server-side validation.
+2. Normalize and prepare the validated data.
+3. Insert the request into `public.service_requests`.
+4. Generate or use the submission's idempotency key.
+5. Ensure the same intended submission cannot create duplicate records.
+6. Return the stored request's safe identifier and notification state.
+
+### Idempotency requirements
+
+- Generate one UUID idempotency key for each intended submission.
+- Reuse the same key when retrying that submission.
+- Generate a new key for a genuinely new submission.
+- Enforce uniqueness in Supabase.
+- Handle unique-constraint conflicts safely.
+- If the same key is associated with different request data, reject the conflicting submission.
+- Do not silently create another row.
+- Do not expose database internals to the visitor.
+
+Do not rely exclusively on frontend duplicate-click prevention. Enforce idempotency on the backend and database.
+
+### Persistence failure handling
+
+If the database operation fails:
+
+- Do not send an email.
+- Do not claim the request was saved.
+- Return an appropriate safe error response.
+- Preserve useful server-side diagnostic information without logging sensitive customer information or credentials.
+
+### Existing-record handling
+
+If an idempotent retry finds that the request was already stored, do not create another record or send another notification automatically.
+
+Return a truthful result based on the existing record's state.
+
+Do not introduce an automatic email retry system or a second database table.
+
+## 16. Supabase testing
+
+Test the database integration independently before implementing Resend.
+
+Verify:
+
+- Successful database connection.
+- Successful insertion of a valid request.
+- All required fields are stored correctly.
+- Phone and ZIP values remain correctly formatted.
+- Request type, category, city and time-window restrictions work.
+- Invalid data cannot bypass backend validation.
+- Duplicate idempotency keys do not create duplicate rows.
+- Conflicting data using an existing idempotency key is rejected.
+- RLS is enabled.
+- No public browser access is available.
+- Missing or incorrect server credentials fail safely.
+- Database failures prevent downstream notification.
+
+Use test data only. Do not send real customer information during development.
+
+Complete this stage before starting Resend.
+
+---
+
+# STAGE 5 — RESEND INTEGRATION
+
+## 17. Resend configuration
+
+Implement Resend only after the Supabase integration has been completed and tested.
+
+Use these configuration names:
+
+`RESEND_API_KEY`
+- Private server-side Resend API credential.
+- Never expose it to the frontend.
+
+`RESEND_FROM_EMAIL`
+- Configured sender address.
+- Must be an address/domain verified with Resend.
+
+`RESEND_RECIPIENT_EMAIL`
+- The business inbox that receives new request notifications.
+
+All three values must be read from server-side configuration.
+
+Do not hardcode credentials, sender addresses or recipient addresses into the source code.
+
+Do not invent a real business email address.
+
+The user will configure the actual values after implementation.
+
+## 18. Exact business notification email format
+
+Send exactly one internal business notification for each successfully stored new request.
+
+No customer acknowledgement email is permitted.
+
+### Subject format
+
+For a service request:
+
+`New Service Request — [Customer Name]`
+
+For a quote request:
+
+`New Quote Request — [Customer Name]`
+
+### Email headers
+
+- **To:** `RESEND_RECIPIENT_EMAIL`
+- **From:** `RESEND_FROM_EMAIL`
+- **Reply-To:** the customer's validated email address
+- **CC:** none
+- **BCC:** none
+
+Do not send the notification to the customer.
+
+### Email body structure
+
+The email must contain the following sections in this order:
+
+**CURRENTCARE — NEW SERVICE REQUEST**
+
+or
+
+**CURRENTCARE — NEW QUOTE REQUEST**
+
+**1. Request information**
+- Request ID
+- Request type
+- Submission date and time in Dallas local time (`America/Chicago`)
+- Notification status, where useful
+
+**2. Customer information**
+- Full name
+- Phone number
+- Email address
+
+**3. Service information**
+- Service category
+- Description
+
+**4. Service location**
+- Street address
+- City
+- ZIP Code
+
+**5. Preferred scheduling**
+- Preferred date
+- Preferred time window
+
+Include a clear notice:
+
+`IMPORTANT: This is a service/quote request, not a confirmed appointment. The business must review the request and contact the customer to arrange and confirm an appointment.`
+
+Use the appropriate request type in the notice.
+
+### HTML and plain-text versions
+
+Generate both:
+- An HTML email.
+- A plain-text email.
+
+The HTML version should be clean, readable and professionally structured.
+
+Use clear section headings, appropriate spacing and a simple layout that works in ordinary email clients.
+
+Escape all customer-supplied values before inserting them into HTML.
+
+Do not allow customer input to inject HTML or scripts into the email.
+
+The plain-text version must contain the same essential information in a readable format.
+
+Do not include payment information, service-fee notices, payment instructions or customer acknowledgement content.
+
+## 19. Email delivery and notification status
+
+The database row must be created before the Resend notification is attempted.
+
+Initial notification status:
+
+`pending`
+
+After successful Resend delivery:
+
+- Update `notification_status` to `sent`.
+- Set `notification_sent_at` to the successful delivery timestamp.
+- Keep `notification_error_code` null.
+
+If Resend fails:
+
+- Preserve the stored request.
+- Update `notification_status` to `failed`.
+- Keep `notification_sent_at` null.
+- Store a safe categorized failure code in `notification_error_code`.
+- Do not store raw provider responses, secrets or sensitive diagnostic output in the database.
+
+Use the existing request row for notification status.
+
+Do not create another table or notification-management system.
+
+Do not automatically retry failed emails in a way that could generate duplicate notifications.
+
+### Important failure distinction
+
+There are two different outcomes:
+
+**Outcome A — Request saved and email sent**
+
+The frontend may report successful submission.
+
+**Outcome B — Request saved but email notification failed**
+
+The frontend must report that the request was received and stored, but the business notification could not be completed.
+
+Do not tell the visitor that the request was not received when it was successfully saved.
+
+Do not falsely claim that the business was notified.
+
+Keep raw Resend errors out of visitor-facing messages.
+
+## 20. Resend testing
+
+Test independently:
+
+- Correct subject for service requests.
+- Correct subject for quote requests.
+- Correct recipient.
+- Correct sender.
+- Correct Reply-To.
+- No CC/BCC.
+- All submitted fields included.
+- Dallas-local submission timestamp.
+- Correct appointment disclaimer.
+- HTML and plain-text generation.
+- HTML escaping of customer input.
+- Successful delivery.
+- Resend API failure.
+- Missing API key.
+- Invalid sender configuration.
+- Database status update after successful delivery.
+- Database status update after notification failure.
+- Preservation of the request after email failure.
+
+Use test data and a controlled test inbox.
+
+Do not send test notifications to an unverified or unintended recipient.
+
+Complete this stage before the final system verification.
+
+---
+
+# STAGE 6 — COMPLETE SYSTEM VERIFICATION
+
+## 21. End-to-end processing verification
+
+After all five implementation stages are complete, verify the complete flow:
+
+**Frontend → Backend → Turnstile → Server validation → Supabase → Resend**
+
+Test the following scenarios.
+
+### Successful service request
+
+- Visitor selects Service.
+- Completes every required field.
+- Selects a future preferred date.
+- Selects a preferred time window.
+- Submits the form.
+- Turnstile verification succeeds.
+- Backend validation succeeds.
+- One database record is created.
+- One business notification is sent.
+- Notification status becomes `sent`.
+- Frontend displays a truthful success state.
+
+### Successful quote request
+
+Repeat the same flow with Quote selected.
+
+Verify that the correct request type is stored and the email subject/body identify it as a quote request.
+
+### Invalid form submission
+
+Test missing fields, invalid email, incorrect phone length, invalid ZIP, short description, short name, invalid city and invalid selection values.
+
+Confirm that invalid submissions do not reach database persistence or email delivery.
+
+### Date validation
+
+Test:
+- Today's date.
+- A past date.
+- Tomorrow's date.
+- A future date.
+
+Confirm that the same `America/Chicago` rule is enforced on the frontend and backend.
+
+### Turnstile failures
+
+Test:
+- Missing token.
+- Invalid token.
+- Expired token.
+- Reused token.
+- Wrong hostname.
+- Provider/network failure.
+
+Confirm that failed verification never creates a database record or sends an email.
+
+### Database failures
+
+Test missing credentials and a controlled database failure.
+
+Confirm that Resend is not called when persistence fails.
+
+### Email failures
+
+Test a controlled Resend failure after a successful database insert.
+
+Confirm that:
+- The request remains stored.
+- Notification status becomes `failed`.
+- The frontend reports saved-but-not-notified.
+- No duplicate request is created.
+
+### Duplicate submission
+
+Test rapid repeated submissions and retries with the same idempotency key.
+
+Confirm that one intended request cannot create duplicate records or duplicate notifications.
+
+## 22. Frontend and responsive verification
+
+Inspect the final website against the approved V10 references.
+
+Verify:
+
+- Homepage remains intact.
+- Service Request page remains intact visually.
+- Existing design language is preserved.
+- All form fields are usable.
+- Validation messages are readable.
+- Submission states are clear.
+- Loading states prevent accidental repeated submission.
+- Turnstile interaction does not break the approved design.
+- Mobile, tablet and desktop layouts work.
+- No horizontal overflow.
+- Keyboard navigation and focus states work.
+- Labels and error messages are accessible.
+- No demo or simulated submission behaviour remains.
+
+Do not introduce a redesign while performing functional verification.
+
+## 23. Technical verification
+
+Run the appropriate commands supported by the actual repository.
+
+At minimum, attempt:
+
+- Dependency/build verification.
+- TypeScript checking.
+- Linting, if configured.
+- Existing automated tests.
+- Relevant new tests.
+- Production build.
+
+Fix errors introduced by your changes.
+
+Do not hide failures, disable checks or weaken TypeScript rules simply to obtain a passing build.
+
+If an existing unrelated issue prevents a check from passing, identify it clearly and distinguish it from implementation-caused failures.
+
+Inspect the final diff.
+
+Confirm:
+- No secrets are committed.
+- No private provider credential appears in frontend code.
+- No accidental unrelated files were modified.
+- No extra pages, tables or integrations were introduced.
+- No unapproved business claims or services were added.
+
+---
+
+# FINAL CONFIGURATION AND HANDOFF
+
+## 24. Environment variables and secrets
+
+Provide the exact final list of environment variables used by the implementation.
+
+Expected names:
+
+| Variable | Location | Classification |
+|---|---|---|
+| `VITE_TURNSTILE_SITE_KEY` | Frontend configuration | Public site key |
+| `TURNSTILE_SECRET_KEY` | Backend configuration | Private secret |
+| `SUPABASE_URL` | Backend configuration | Project configuration |
+| `SUPABASE_SECRET_KEY` | Backend configuration | Private secret |
+| `RESEND_API_KEY` | Backend configuration | Private secret |
+| `RESEND_FROM_EMAIL` | Backend configuration | Sender configuration |
+| `RESEND_RECIPIENT_EMAIL` | Backend configuration | Recipient configuration |
+
+Verify the actual names against the implemented code and hosting platform.
+
+If any name differs, report the exact implemented name instead of presenting an incorrect configuration checklist.
+
+Explain which values must be configured as secure server-side secrets and which are public frontend configuration.
+
+Never ask the user to send credentials in ChatGPT.
+
+Do not claim that credentials have been configured when the user has not entered them.
+
+## 25. Exact manual tasks for the user
+
+After implementation, give the user a short, ordered manual checklist.
+
+The user should only need to:
+
+1. Enter the required environment variables and secrets into the supported hosting configuration.
+2. Add the exact preview hostname to the Cloudflare Turnstile widget's allowed hostnames.
+3. Open the generated SQL file and execute its contents in the Supabase SQL Editor.
+4. Restart or redeploy the preview if the hosting platform requires it.
+5. Perform the final live integration test after configuration.
+
+Do not add unnecessary setup tasks.
+
+Do not ask the user to create database tables manually outside the provided SQL file.
+
+Do not ask the user to create extra tables, policies or integrations manually unless an actual technical requirement makes it unavoidable. If so, explain the reason precisely.
+
+## 26. Exact preview hostname
+
+Obtain the actual hostname from the running Google AI Studio preview.
+
+Report only the hostname, without:
+- `https://`
+- `http://`
+- URL paths
+- Query parameters
+
+Do not guess the hostname.
+
+Do not use an unrelated repository URL or local development hostname.
+
+If the preview environment does not expose a verifiable hostname, report:
+
+`BLOCKED — Preview hostname could not be verified.`
+
+Do not invent one.
+
+## 27. Final SQL file verification
+
+Verify that the exact file exists:
+
+`supabase/sql/001_create_service_requests.sql`
+
+Confirm:
+- It contains SQL only.
+- It creates exactly one application table.
+- Its columns and constraints match Section 11.
+- RLS is enabled.
+- No public access policy is created.
+- It does not delete, drop, truncate or overwrite existing data.
+- It is safe to execute more than once.
+- It does not contain credentials.
+
+The user must receive the exact file path for manual execution in Supabase.
+
+Do not claim that the SQL has been executed in the user's Supabase project unless you actually have verified access and have executed it with authorization.
+
+## 28. Final implementation report
+
+Provide a concise but complete report containing:
+
+**A. Implementation summary**
+- Frontend changes.
+- Backend architecture and endpoint.
+- Turnstile implementation.
+- Supabase integration.
+- Resend integration.
+
+**B. Verification results**
+
+Use these exact status labels:
+
+- `PASS — VERIFIED`
+- `FIXED — REVERIFIED`
+- `ACTION REQUIRED`
+- `BLOCKED`
+- `NOT VERIFIED`
+
+Do not report a test as passed merely because code was written.
+
+Clearly distinguish:
+- Code implementation.
+- Local or automated test verification.
+- Live provider verification.
+- User-dependent configuration.
+
+**C. Database**
+- Table name.
+- SQL file path.
+- Schema verification result.
+- RLS verification result.
+
+**D. Email**
+- Subject format.
+- Recipient configuration.
+- Email content verification.
+- Delivery test result.
+
+**E. Environment configuration**
+- Exact variable names.
+- Public versus private classification.
+- Missing configuration, if any.
+
+**F. Remaining manual tasks**
+- Only tasks the user actually needs to perform.
+- Do not repeat completed tasks.
+
+**G. Known limitations**
+- Clearly identify anything that remains blocked or unverified.
+
+Do not claim complete production readiness while provider credentials, hostname configuration, database SQL execution or live tests remain pending.
+
+## 29. Mandatory final response ending
+
+At the very end of your response, include these two items in this exact order.
+
+**Exact Cloudflare Turnstile allowed hostname:**
+
+Put the verified hostname in its own code block.
+
+**Exact Supabase SQL file path:**
+
+Put the exact path in its own code block.
+
+These must be the final two items in your response. Do not place explanations, summaries, warnings or any other text after them.
+
+If the hostname cannot be verified, use the exact blocked status described in Section 26 instead of inventing a hostname.
+
+If the SQL file could not be created or verified, report that explicitly rather than claiming it exists.
+
+---
+
+# FINAL EXECUTION RULE
+
+Implement the actual project, not just a plan or a proposed code example.
+
+Follow the mandatory stage order.
+
+Inspect before changing. Preserve approved functionality and design. Use the actual repository as the implementation source of truth.
+
+Do not silently skip requirements, invent successful tests, fabricate configuration values or claim provider verification without evidence.
+
+If a genuine blocker prevents a stage, stop the affected work, report the exact blocker and its impact, and do not pretend later dependent stages are complete.
+
+The final result must be a functioning, testable CurrentCare service-request system that follows the approved project scope and the exact requirements above.

@@ -1,0 +1,6 @@
+{
+  "name": "CurrentCare Electrical & Home Repairs",
+  "description": "Local residential electrical, plumbing, and minor home repair service and quote request website for the Dallas–Fort Worth Metroplex.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

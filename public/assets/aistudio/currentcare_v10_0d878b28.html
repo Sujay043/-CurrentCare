@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CurrentCare Electrical &amp; Home Repairs | Dallas–Fort Worth</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#00473b",
+            "primary-container": "#1e5f52",
+            "primary-fixed": "#afefde",
+            "primary-fixed-dim": "#94d3c2",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#98d6c6",
+            "surface": "#f6faf6",
+            "surface-bright": "#f6faf6",
+            "surface-dim": "#d7dbd7",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f0f5f1",
+            "surface-container": "#ebefeb",
+            "surface-container-high": "#e5e9e5",
+            "surface-container-highest": "#dfe4e0",
+            "surface-variant": "#dfe4e0",
+            "on-surface": "#18222b",
+            "on-surface-variant": "#3f4946",
+            "secondary": "#53606b",
+            "secondary-container": "#d3e1ef",
+            "tertiary": "#5f3300",
+            "tertiary-container": "#814700",
+            "outline": "#707976",
+            "outline-variant": "#bfc9c4",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a"
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+    }
+
+    /* Purposeful Motion System */
+    .motion-curve-standard {
+      transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .motion-curve-subtle {
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Hero Image Entrance */
+    @keyframes heroImageReveal {
+      0% {
+        opacity: 0.88;
+        transform: scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .hero-img-enter {
+      animation: heroImageReveal 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* FAQ Grid Accordion (Zero sliver / Zero gap leak when collapsed) */
+    .accordion-grid-row {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      visibility: hidden;
+    }
+    .accordion-grid-row.open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+    .accordion-content-inner {
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 180ms ease 40ms;
+    }
+    .accordion-grid-row.open .accordion-content-inner {
+      opacity: 1;
+    }
+
+    /* Mobile Drawer Transition */
+    #mobile-nav-menu {
+      transform-origin: top;
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+    }
+    #mobile-nav-menu.drawer-hidden {
+      display: none;
+      transform: translateY(-8px);
+      opacity: 0;
+    }
+    #mobile-nav-menu.drawer-visible {
+      display: block;
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal Animation Transitions */
+    #success-modal {
+      transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #modal-container {
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+    }
+    #success-modal.modal-closed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #success-modal.modal-closed #modal-container {
+      transform: translateY(8px) scale(0.98);
+      opacity: 0;
+    }
+    #success-modal.modal-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #success-modal.modal-open #modal-container {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Validation slide feedback */
+    .form-feedback-error {
+      animation: slideInError 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideInError {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Strict Accessibility Reduced Motion Override */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+        transform: none !important;
+      }
+      .accordion-grid-row {
+        transition: none !important;
+      }
+      .accordion-content-inner {
+        transition: none !important;
+      }
+      #mobile-nav-menu {
+        transition: none !important;
+      }
+      #success-modal, #modal-container {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased selection:bg-primary-fixed selection:text-primary">
+<!-- Unified Top Header Navigation -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/95 backdrop-blur-md border-b border-surface-container shadow-[0_1px_4px_rgba(0,0,0,0.03)] transition-colors duration-150">
+<div class="h-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
+<!-- Brand / Logo -->
+<button class="flex flex-col text-left select-none group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg py-1 px-1 transition-transform duration-150 active:scale-[0.98]" onclick="navigateTo('home')" type="button">
+<span class="text-xl font-bold tracking-tight text-on-surface group-hover:text-primary transition-colors duration-150">CurrentCare</span>
+<span class="text-xs text-on-surface-variant font-medium tracking-normal">Electrical &amp; Home Repairs</span>
+</button>
+<!-- Center: Unified Navigation Links -->
+<nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1.5">
+<button class="nav-tab text-sm font-semibold px-3.5 py-2 rounded-lg transition-all duration-150 text-primary bg-surface-container-low focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" id="nav-btn-home" onclick="navigateTo('home')" type="button">
+          Home
+        </button>
+<button class="nav-tab text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-3.5 py-2 rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" onclick="navigateTo('home', 'services')" type="button">
+          Services
+        </button>
+<button class="nav-tab text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-3.5 py-2 rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" onclick="navigateTo('home', 'how-it-works')" type="button">
+          How It Works
+        </button>
+<button class="nav-tab text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-3.5 py-2 rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" onclick="navigateTo('home', 'service-area')" type="button">
+          Service Area
+        </button>
+<button class="nav-tab text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-3.5 py-2 rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" onclick="navigateTo('home', 'about')" type="button">
+          About
+        </button>
+<button class="nav-tab text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-3.5 py-2 rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" onclick="navigateTo('home', 'faq')" type="button">
+          FAQ
+        </button>
+<button class="nav-tab text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container px-3.5 py-2 rounded-lg transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" id="nav-btn-service-request" onclick="navigateTo('service-request')" type="button">
+          Service Request
+        </button>
+</nav>
+<!-- Right: Main Call to Action & Mobile Menu Toggle -->
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center justify-center text-sm font-semibold bg-primary-container text-on-primary px-5 py-2.5 rounded-lg transition-all duration-150 hover:bg-primary shadow-sm hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98]" onclick="navigateTo('service-request')" type="button">
+          Request a Service
+        </button>
+<button aria-controls="mobile-nav-menu" aria-expanded="false" aria-label="Toggle Navigation Menu" class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-on-surface hover:bg-surface-container focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-150 active:scale-[0.98]" id="mobile-nav-toggle" type="button">
+<span class="material-symbols-outlined text-[26px]" id="mobile-nav-icon">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div aria-label="Mobile Navigation" class="drawer-hidden lg:hidden bg-surface-container-lowest border-t border-surface-container px-4 py-4 space-y-1 shadow-lg" id="mobile-nav-menu" role="region">
+<button class="w-full text-left text-sm font-semibold text-primary bg-surface-container-low px-3.5 py-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99]" id="mob-nav-home" onclick="navigateTo('home'); toggleMobileMenu(false);" type="button">Home</button>
+<button class="w-full text-left text-sm font-medium text-on-surface-variant hover:bg-surface-container px-3.5 py-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99]" onclick="navigateTo('home', 'services'); toggleMobileMenu(false);" type="button">Services</button>
+<button class="w-full text-left text-sm font-medium text-on-surface-variant hover:bg-surface-container px-3.5 py-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99]" onclick="navigateTo('home', 'how-it-works'); toggleMobileMenu(false);" type="button">How It Works</button>
+<button class="w-full text-left text-sm font-medium text-on-surface-variant hover:bg-surface-container px-3.5 py-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99]" onclick="navigateTo('home', 'service-area'); toggleMobileMenu(false);" type="button">Service Area</button>
+<button class="w-full text-left text-sm font-medium text-on-surface-variant hover:bg-surface-container px-3.5 py-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99]" onclick="navigateTo('home', 'about'); toggleMobileMenu(false);" type="button">About</button>
+<button class="w-full text-left text-sm font-medium text-on-surface-variant hover:bg-surface-container px-3.5 py-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99]" onclick="navigateTo('home', 'faq'); toggleMobileMenu(false);" type="button">FAQ</button>
+<button class="w-full text-left text-sm font-medium text-on-surface-variant hover:bg-surface-container px-3.5 py-2.5 rounded-lg transition-colors duration-150 active:scale-[0.99]" id="mob-nav-service" onclick="navigateTo('service-request'); toggleMobileMenu(false);" type="button">Service Request</button>
+<div class="pt-3 border-t border-outline-variant/60">
+<button class="w-full flex items-center justify-center text-sm font-semibold bg-primary-container text-on-primary py-2.5 px-4 rounded-lg hover:bg-primary transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onclick="navigateTo('service-request'); toggleMobileMenu(false);" type="button">
+          Request a Service
+        </button>
+</div>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- MAIN CONTAINER HOSTING HOMEPAGE AND SERVICE REQUEST VIEWS                -->
+<!-- ========================================================================= -->
+<main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)]">
+<!-- ======================================================================= -->
+<!-- VIEW 1: HOMEPAGE VIEW                                                  -->
+<!-- ======================================================================= -->
+<div class="page-view block" id="page-home">
+<!-- Hero Section -->
+<section class="w-full py-16 md:py-20 lg:py-24 bg-surface border-b border-outline-variant/40">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<!-- Hero Copy -->
+<div class="lg:col-span-7 flex flex-col items-start">
+<div class="inline-flex items-center gap-2 bg-surface-container-high px-3.5 py-1.5 rounded-full mb-6 border border-surface-variant/60">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-xs text-on-surface-variant font-semibold tracking-wide">Dallas–Fort Worth Local Trade Support</span>
+</div>
+<h1 class="font-bold text-3xl sm:text-4xl lg:text-5xl text-on-surface tracking-tight mb-5 leading-tight">
+                Dependable Electrical, Plumbing &amp; Minor Home Repairs
+              </h1>
+<p class="text-base sm:text-lg text-on-surface-variant mb-8 max-w-2xl leading-relaxed font-normal">
+                Reliable trade repair support for homeowners, renters, and residential properties across Dallas–Fort Worth. Clear communication, focused scoping, and dependable execution on every visit.
+              </p>
+<div class="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-10">
+<button class="inline-flex items-center justify-center text-sm font-semibold bg-primary-container text-on-primary px-7 py-3.5 rounded-lg shadow-sm hover:bg-primary transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onclick="navigateTo('service-request')" type="button">
+                  Request a Service or Quote
+                </button>
+<button class="inline-flex items-center justify-center text-sm font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high px-6 py-3.5 rounded-lg transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onclick="navigateTo('home', 'services')" type="button">
+                  View Services Scope
+                </button>
+</div>
+<!-- Value Pillars -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t border-surface-container-high w-full">
+<div class="bg-surface-container-low/60 rounded-xl p-4 border border-outline-variant/40 transition-colors duration-150 hover:bg-surface-container-low">
+<span class="text-sm font-bold text-primary block mb-1">Direct Personal Follow-Up</span>
+<span class="text-xs text-on-surface-variant leading-relaxed">Every inquiry is reviewed and verified directly by phone or email.</span>
+</div>
+<div class="bg-surface-container-low/60 rounded-xl p-4 border border-outline-variant/40 transition-colors duration-150 hover:bg-surface-container-low">
+<span class="text-sm font-bold text-primary block mb-1">Scope Consultation</span>
+<span class="text-xs text-on-surface-variant leading-relaxed">Clear repair boundaries and details discussed prior to technician dispatch.</span>
+</div>
+<div class="bg-surface-container-low/60 rounded-xl p-4 border border-outline-variant/40 transition-colors duration-150 hover:bg-surface-container-low">
+<span class="text-sm font-bold text-primary block mb-1">Cash-Only Settlement</span>
+<span class="text-xs text-on-surface-variant leading-relaxed">Direct settlement immediately upon completion of the repair work.</span>
+</div>
+</div>
+</div>
+<!-- Hero Image Container with Gentle Entrance Animation -->
+<div class="lg:col-span-5 w-full">
+<div class="relative rounded-2xl overflow-hidden border border-outline-variant/70 shadow-sm bg-surface-container-low aspect-[16/10]">
+<img alt="Modern bright interior living room and kitchen in Dallas residential home" class="w-full h-full object-cover hero-img-enter select-none" loading="eager" src="https://lh3.googleusercontent.com/aida/ALJJyrD0HYU6RZDO4QkSAE_Ee2VoN-UvnnmvVBSuG6i2r3s7wsn0542gep5GysJZBaxb-lGNL6hGf-Ce1j0No6glD2iZhcq5YJ3UwwxNfAwNpCAiODTOm2vbogaZGBDnMQg9eSEb7x1jV0h2tHzdj8vnNJJR0dJu4yqA8NIMFMZnisJMdD9og-Q8RWk74FdZrOopaRFgKdrOwadKgAmVzZfjwix6HzOdfRVdLycyYWcbk1M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute top-4 left-4 flex items-center gap-2 bg-surface-container-lowest/90 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-outline-variant/60 shadow-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="text-xs font-semibold text-on-surface">DFW Trade Operations</span>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white bg-on-surface/60 backdrop-blur-sm px-3.5 py-2 rounded-xl">
+<span class="font-medium">Active Coverage: 7 Municipalities</span>
+<span class="font-medium">Mon–Sat 8:00 AM – 6:00 PM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low scroll-mt-24 border-b border-outline-variant/40" id="services">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-3xl mb-12">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">Scope of Practice</span>
+<h2 class="font-bold text-2xl sm:text-3xl text-on-surface tracking-tight mb-3">Approved Home Repair Services</h2>
+<p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+              CurrentCare specializes strictly in three foundational repair disciplines across the Dallas–Fort Worth area.
+            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+<!-- Electrical -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-sm border border-outline-variant/60 flex flex-col justify-between hover:shadow-md hover:border-primary/40 transition-all duration-150">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-5">
+<span class="material-symbols-outlined text-[26px]">bolt</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface mb-2">Electrical Work</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant mb-6 leading-relaxed">
+                  Targeted electrical repair work, fixtures, and interior switch and wiring solutions.
+                </p>
+<ul class="flex flex-col gap-2.5 mb-8 text-on-surface text-xs sm:text-sm">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Wiring and rewiring</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Switches, sockets, and outlets</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Lighting and fixture installation</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Troubleshooting and repairs</span>
+</li>
+</ul>
+</div>
+<button class="w-full inline-flex items-center justify-center text-sm font-semibold bg-surface-container hover:bg-primary-container hover:text-on-primary text-on-surface py-2.5 px-4 rounded-lg transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onclick="prefillAndOpenRequest('electrical')" type="button">
+                Request Electrical Service
+              </button>
+</div>
+<!-- Plumbing -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-sm border border-outline-variant/60 flex flex-col justify-between hover:shadow-md hover:border-primary/40 transition-all duration-150">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-5">
+<span class="material-symbols-outlined text-[26px]">water_drop</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface mb-2">Plumbing Support</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant mb-6 leading-relaxed">
+                  Focused plumbing repairs for localized drain disruptions and common bathroom fixtures.
+                </p>
+<ul class="flex flex-col gap-2.5 mb-8 text-on-surface text-xs sm:text-sm">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Drainage and clog clearing</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Toilet repairs</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Bathroom fixture repairs</span>
+</li>
+</ul>
+</div>
+<button class="w-full inline-flex items-center justify-center text-sm font-semibold bg-surface-container hover:bg-primary-container hover:text-on-primary text-on-surface py-2.5 px-4 rounded-lg transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onclick="prefillAndOpenRequest('plumbing')" type="button">
+                Request Plumbing Service
+              </button>
+</div>
+<!-- Minor Maintenance -->
+<div class="bg-surface-container-lowest rounded-2xl p-7 shadow-sm border border-outline-variant/60 flex flex-col justify-between hover:shadow-md hover:border-primary/40 transition-all duration-150">
+<div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-primary mb-5">
+<span class="material-symbols-outlined text-[26px]">home_repair_service</span>
+</div>
+<h3 class="font-bold text-lg text-on-surface mb-2">General Repairs</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant mb-6 leading-relaxed">
+                  Direct support for routine, minor household maintenance needs across the home.
+                </p>
+<ul class="flex flex-col gap-2.5 mb-8 text-on-surface text-xs sm:text-sm">
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Minor household maintenance</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Basic interior repair tasks</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<span>Routine residential upkeep support</span>
+</li>
+</ul>
+</div>
+<button class="w-full inline-flex items-center justify-center text-sm font-semibold bg-surface-container hover:bg-primary-container hover:text-on-primary text-on-surface py-2.5 px-4 rounded-lg transition-all duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" onclick="prefillAndOpenRequest('maintenance')" type="button">
+                Request Upkeep Service
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="w-full py-16 md:py-20 bg-surface scroll-mt-24 border-b border-outline-variant/40" id="how-it-works">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">Simple &amp; Predictable Process</span>
+<h2 class="font-bold text-2xl sm:text-3xl text-on-surface tracking-tight mb-3">From Inquiry to Completed Repair</h2>
+<p class="text-sm sm:text-base text-on-surface-variant">
+              Here is how every repair engagement proceeds through our 5-step service process.
+            </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-xs border border-outline-variant/60 flex flex-col transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-mono font-bold text-primary">01</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">send</span>
+</div>
+<h3 class="font-semibold text-on-surface text-sm sm:text-base mb-2">Submit Service or Quote Request</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Submit repair specifications, property address, and preferred timing via our online form.
+              </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-xs border border-outline-variant/60 flex flex-col transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-mono font-bold text-primary">02</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">fact_check</span>
+</div>
+<h3 class="font-semibold text-on-surface text-sm sm:text-base mb-2">Scope Review by CurrentCare</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Our team reviews your inquiry to verify municipality boundaries and repair scope alignment.
+              </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-xs border border-outline-variant/60 flex flex-col transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-mono font-bold text-primary">03</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">phone_in_talk</span>
+</div>
+<h3 class="font-semibold text-on-surface text-sm sm:text-base mb-2">Direct Phone or Email Contact</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                We reach out directly by phone or email to discuss details and outline the proposed scope.
+              </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-xs border border-outline-variant/60 flex flex-col transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-mono font-bold text-primary">04</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">event_available</span>
+</div>
+<h3 class="font-semibold text-on-surface text-sm sm:text-base mb-2">Appointment Discussed &amp; Confirmed</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                Timing and arrival details are mutually finalized through personal communication.
+              </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-xs border border-outline-variant/60 flex flex-col transition-transform duration-150 hover:-translate-y-0.5">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-mono font-bold text-primary">05</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">task_alt</span>
+</div>
+<h3 class="font-semibold text-on-surface text-sm sm:text-base mb-2">Service Performed</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                The technician completes the requested repair work followed by direct cash-only settlement.
+              </p>
+</div>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/60 p-5 rounded-xl flex items-start gap-3.5">
+<span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5">info</span>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-semibold">Important Scheduling Notice:</strong> Submitting a request or indicating a preferred date/time does not confirm an appointment. All service appointments are finalized through direct personal follow-up by phone or email after our team reviews your scope.
+            </p>
+</div>
+</div>
+</section>
+<!-- Service Area & Availability Section -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low scroll-mt-24 border-b border-outline-variant/40" id="service-area">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+<div class="lg:col-span-6 flex flex-col">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Coverage Perimeter</span>
+<h2 class="font-bold text-2xl sm:text-3xl text-on-surface tracking-tight mb-3">Serving 7 DFW Municipalities</h2>
+<p class="text-sm sm:text-base text-on-surface-variant mb-6 leading-relaxed">
+                Our active service territory is strictly concentrated within seven core Dallas–Fort Worth municipalities:
+              </p>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-2 hover:border-primary/40 transition-colors duration-150">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="text-sm font-semibold text-on-surface">Dallas</span>
+</div>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-2 hover:border-primary/40 transition-colors duration-150">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="text-sm font-semibold text-on-surface">Fort Worth</span>
+</div>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-2 hover:border-primary/40 transition-colors duration-150">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="text-sm font-semibold text-on-surface">Arlington</span>
+</div>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-2 hover:border-primary/40 transition-colors duration-150">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="text-sm font-semibold text-on-surface">Plano</span>
+</div>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-2 hover:border-primary/40 transition-colors duration-150">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="text-sm font-semibold text-on-surface">Irving</span>
+</div>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-2 hover:border-primary/40 transition-colors duration-150">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="text-sm font-semibold text-on-surface">Frisco</span>
+</div>
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-2 col-span-2 sm:col-span-1 hover:border-primary/40 transition-colors duration-150">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="text-sm font-semibold text-on-surface">Richardson</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/60 shadow-xs flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]">help_outline</span>
+<span class="text-xs text-on-surface-variant">Service requests must fall within these seven approved Texas municipalities.</span>
+</div>
+</div>
+<div class="lg:col-span-6 flex flex-col gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-xs border border-outline-variant/60 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[24px] shrink-0 mt-0.5">schedule</span>
+<div class="flex flex-col">
+<h3 class="text-sm font-bold text-on-surface mb-1">Standard Operating Hours</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+<strong class="text-on-surface font-semibold">Monday through Saturday: 8:00 AM – 6:00 PM</strong><br/>
+                    All standard repair inquiries and scheduled service visits are conducted during these hours.
+                  </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-xs border border-outline-variant/60 flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary text-[24px] shrink-0 mt-0.5">warning_amber</span>
+<div class="flex flex-col">
+<h3 class="text-sm font-bold text-on-surface mb-1">After-Hours Emergency Policy</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    After-hours emergency requests are accepted subject to technician availability. Additional dispatch charges apply. We do not provide guaranteed 24/7 or Sunday coverage.
+                  </p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-xs border border-outline-variant/60 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-[24px] shrink-0 mt-0.5">payments</span>
+<div class="flex flex-col">
+<h3 class="text-sm font-bold text-on-surface mb-1">Cash-Only Settlement</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    All completed repair jobs are settled in <strong class="text-on-surface font-semibold">cash only</strong> immediately upon job completion with the technician.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section & Team Section -->
+<section class="w-full py-16 md:py-20 bg-surface scroll-mt-24 border-b border-outline-variant/40" id="about">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-7 flex flex-col">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2">Our Operating Philosophy</span>
+<h2 class="font-bold text-2xl sm:text-3xl text-on-surface tracking-tight mb-4">Practical Craftsmanship Grounded in Integrity</h2>
+<p class="text-sm sm:text-base text-on-surface-variant leading-relaxed mb-4">
+                CurrentCare was established to provide North Texas residents with a dependable, transparent trade repair resource. We center our business on realistic expectations, precise scoping, and straightforward communication.
+              </p>
+<p class="text-sm sm:text-base text-on-surface-variant leading-relaxed">
+                By focusing on core electrical, plumbing, and minor household repairs, we maintain dedicated attention to each project we accept.
+              </p>
+</div>
+<div class="lg:col-span-5">
+<!-- General Team Section -->
+<div class="bg-surface-container-low p-6 sm:p-7 rounded-2xl border border-outline-variant/60 flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">groups</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-on-surface">Our Local Trades Crew</h3>
+<span class="text-xs text-on-surface-variant font-medium">Dallas–Fort Worth Metroplex</span>
+</div>
+</div>
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                  CurrentCare is powered by a cohesive, dedicated local trade crew committed to honest communication, practical problem-solving, and dependable trade work across North Texas. Every technician on our team works under direct trade guidelines to ensure consistent repair standards.
+                </p>
+<div class="pt-2 border-t border-outline-variant/40 flex items-center gap-2 text-xs font-semibold text-primary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Cohesive local crew serving Dallas, Tarrant, Collin &amp; Denton counties</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section with Non-glitch Grid Transitions -->
+<section class="w-full py-16 md:py-20 bg-surface-container-low scroll-mt-24 border-b border-outline-variant/40" id="faq">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs font-semibold text-primary uppercase tracking-wider mb-2 block">Clear Answers</span>
+<h2 class="font-bold text-2xl sm:text-3xl text-on-surface tracking-tight mb-3">Frequently Asked Questions</h2>
+<p class="text-sm sm:text-base text-on-surface-variant">
+              Essential information regarding our service boundaries, appointment confirmation, and policies.
+            </p>
+</div>
+<div class="flex flex-col gap-3">
+<!-- FAQ 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xs border border-outline-variant/60">
+<button aria-controls="faq-ans-1" aria-expanded="false" class="faq-btn w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-150 hover:bg-surface-container-low/40 active:scale-[0.99]" onclick="toggleFaq(this)" type="button">
+<span class="text-sm sm:text-base font-semibold text-on-surface">What specific repair services does CurrentCare provide?</span>
+<span class="material-symbols-outlined text-primary text-[22px] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div aria-hidden="true" class="accordion-grid-row border-t border-outline-variant/40" id="faq-ans-1">
+<div class="accordion-content-inner p-5">
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    We offer electrical work (wiring, rewiring, switches, sockets, outlets, lighting, fixture installation, and troubleshooting), plumbing support (drainage, clogs, toilet repairs, and bathroom fixture repairs), and general repairs (minor household maintenance).
+                  </p>
+</div>
+</div>
+</div>
+<!-- FAQ 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xs border border-outline-variant/60">
+<button aria-controls="faq-ans-2" aria-expanded="false" class="faq-btn w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-150 hover:bg-surface-container-low/40 active:scale-[0.99]" onclick="toggleFaq(this)" type="button">
+<span class="text-sm sm:text-base font-semibold text-on-surface">Which cities in Dallas–Fort Worth do you serve?</span>
+<span class="material-symbols-outlined text-primary text-[22px] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div aria-hidden="true" class="accordion-grid-row border-t border-outline-variant/40" id="faq-ans-2">
+<div class="accordion-content-inner p-5">
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    Our verified service territory encompasses seven core municipalities: Dallas, Fort Worth, Arlington, Plano, Irving, Frisco, and Richardson, Texas.
+                  </p>
+</div>
+</div>
+</div>
+<!-- FAQ 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xs border border-outline-variant/60">
+<button aria-controls="faq-ans-3" aria-expanded="false" class="faq-btn w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-150 hover:bg-surface-container-low/40 active:scale-[0.99]" onclick="toggleFaq(this)" type="button">
+<span class="text-sm sm:text-base font-semibold text-on-surface">How do estimates and pricing work?</span>
+<span class="material-symbols-outlined text-primary text-[22px] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div aria-hidden="true" class="accordion-grid-row border-t border-outline-variant/40" id="faq-ans-3">
+<div class="accordion-content-inner p-5">
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    Once you submit a request with the details of your repair needs, our team reviews the scope and contacts you by phone or email to discuss expected requirements and review initial scoping details before confirming your service visit.
+                  </p>
+</div>
+</div>
+</div>
+<!-- FAQ 4 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xs border border-outline-variant/60">
+<button aria-controls="faq-ans-4" aria-expanded="false" class="faq-btn w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-150 hover:bg-surface-container-low/40 active:scale-[0.99]" onclick="toggleFaq(this)" type="button">
+<span class="text-sm sm:text-base font-semibold text-on-surface">Does submitting a request confirm my appointment?</span>
+<span class="material-symbols-outlined text-primary text-[22px] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div aria-hidden="true" class="accordion-grid-row border-t border-outline-variant/40" id="faq-ans-4">
+<div class="accordion-content-inner p-5">
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    No. Submitting an online request informs our team of your problem details and preferred timing, but an appointment is only confirmed after our staff contacts you directly via phone or email to agree on arrival time and scope.
+                  </p>
+</div>
+</div>
+</div>
+<!-- FAQ 5 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xs border border-outline-variant/60">
+<button aria-controls="faq-ans-5" aria-expanded="false" class="faq-btn w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-150 hover:bg-surface-container-low/40 active:scale-[0.99]" onclick="toggleFaq(this)" type="button">
+<span class="text-sm sm:text-base font-semibold text-on-surface">What payment methods are accepted?</span>
+<span class="material-symbols-outlined text-primary text-[22px] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div aria-hidden="true" class="accordion-grid-row border-t border-outline-variant/40" id="faq-ans-5">
+<div class="accordion-content-inner p-5">
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    CurrentCare operates strictly on a cash-only settlement basis. Payment in cash is due directly upon completion of the repair work.
+                  </p>
+</div>
+</div>
+</div>
+<!-- FAQ 6 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-xs border border-outline-variant/60">
+<button aria-controls="faq-ans-6" aria-expanded="false" class="faq-btn w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-150 hover:bg-surface-container-low/40 active:scale-[0.99]" onclick="toggleFaq(this)" type="button">
+<span class="text-sm sm:text-base font-semibold text-on-surface">What are your operating hours and emergency policies?</span>
+<span class="material-symbols-outlined text-primary text-[22px] transition-transform duration-200 shrink-0">expand_more</span>
+</button>
+<div aria-hidden="true" class="accordion-grid-row border-t border-outline-variant/40" id="faq-ans-6">
+<div class="accordion-content-inner p-5">
+<p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                    Our standard hours are Monday through Saturday, 8:00 AM to 6:00 PM. After-hours emergency requests are considered strictly subject to technician availability with additional dispatch charges. We do not provide guaranteed 24/7 or Sunday coverage.
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Direct Intake Banner on Homepage -->
+<section class="w-full py-16 bg-surface">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-primary-container text-on-primary rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-md">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+<div class="lg:col-span-8 flex flex-col">
+<span class="inline-flex items-center gap-1.5 text-xs text-primary-fixed uppercase font-bold tracking-wider mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> Service Intake Channel
+                </span>
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-3">Ready to Discuss Your Home Repair?</h2>
+<p class="text-sm sm:text-base text-primary-fixed-dim leading-relaxed max-w-xl">
+                  Our online Service Request page is the primary inquiry channel for scheduling and quote discussions across our 7 DFW cities.
+                </p>
+</div>
+<div class="lg:col-span-4 flex justify-start lg:justify-end">
+<button class="inline-flex items-center justify-center text-sm font-semibold bg-surface-container-lowest text-primary px-8 py-3.5 rounded-xl hover:bg-surface-container transition-all duration-150 shadow-md active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-on-primary focus-visible:ring-offset-2" onclick="navigateTo('service-request')" type="button">
+                  Open Service Request Form
+                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- ======================================================================= -->
+<!-- VIEW 2: SERVICE REQUEST VIEW                                           -->
+<!-- ======================================================================= -->
+<div class="page-view hidden" id="page-service-request">
+<!-- Service Request Header / Intro -->
+<section class="w-full border-b border-outline-variant/40 bg-surface-container-lowest/60">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="max-w-3xl">
+<span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Dallas–Fort Worth Metroplex
+              </span>
+<h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-on-surface mb-2">
+                Schedule a Repair or Request a Quote
+              </h1>
+<p class="text-sm sm:text-base text-on-surface-variant leading-relaxed font-normal">
+                Tell us about your electrical, plumbing, or minor home repair needs across our 7 DFW service cities. Submitting this request does not book or charge an appointment — our team personally reviews every inquiry and follows up directly by phone or email.
+              </p>
+</div>
+<!-- Quick Back to Home button -->
+<button class="self-start sm:self-center inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-container bg-surface-container hover:bg-surface-container-high px-3.5 py-2 rounded-lg transition-all duration-150 active:scale-[0.98] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" onclick="navigateTo('home')" type="button">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+              Back to Overview
+            </button>
+</div>
+</div>
+</section>
+<!-- Form Area: Balanced container width with proper padding -->
+<section class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+<div>
+<!-- Main Clean Service Request Form -->
+<form class="bg-surface-container-lowest border border-outline-variant/70 rounded-2xl shadow-sm p-6 sm:p-10 space-y-8" id="intake-form" novalidate="" onsubmit="event.preventDefault(); handleCleanSubmit();">
+<!-- A. Request Type -->
+<section class="space-y-3">
+<div class="border-b border-outline-variant/50 pb-2">
+<h2 class="text-xs font-bold uppercase tracking-wider text-on-surface">Request Type</h2>
+</div>
+<p class="text-xs text-on-surface-variant">Select the type of assistance you require:</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+<label class="relative flex items-center gap-3 p-3.5 rounded-xl border border-outline-variant bg-surface hover:border-primary/40 cursor-pointer transition-all duration-150 has-[:checked]:border-primary has-[:checked]:bg-primary/5 active:scale-[0.99]">
+<input checked="" class="h-4 w-4 text-primary border-outline focus:ring-primary focus:ring-offset-0" name="request_type" type="radio" value="service"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Service Request</span>
+<span class="text-xs text-on-surface-variant">Repair, malfunction, or troubleshooting</span>
+</div>
+</label>
+<label class="relative flex items-center gap-3 p-3.5 rounded-xl border border-outline-variant bg-surface hover:border-primary/40 cursor-pointer transition-all duration-150 has-[:checked]:border-primary has-[:checked]:bg-primary/5 active:scale-[0.99]">
+<input class="h-4 w-4 text-primary border-outline focus:ring-primary focus:ring-offset-0" name="request_type" type="radio" value="quote"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-on-surface">Quote Request</span>
+<span class="text-xs text-on-surface-variant">Initial scope discussion and review</span>
+</div>
+</label>
+</div>
+</section>
+<!-- B. Contact Details -->
+<section class="space-y-4">
+<div class="border-b border-outline-variant/50 pb-2">
+<h2 class="text-xs font-bold uppercase tracking-wider text-on-surface">Contact Details</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-on-surface mb-1" for="input-fullname">Full Name *</label>
+<input class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="input-fullname" name="fullname" placeholder="Enter full name" required="" type="text"/>
+<div class="hidden text-xs text-error mt-1 form-feedback-error" id="err-fullname">Please enter your full name.</div>
+<p class="text-xs text-on-surface-variant mt-1">Primary contact person for callback and repair coordination.</p>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1" for="input-phone">Phone Number *</label>
+<input class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="input-phone" name="phone" placeholder="10-digit phone number" required="" type="tel"/>
+<div class="hidden text-xs text-error mt-1 form-feedback-error" id="err-phone">Please enter a valid callback phone number.</div>
+<p class="text-xs text-on-surface-variant mt-1">Direct callback number to verify scope.</p>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1" for="input-email">Email Address *</label>
+<input class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="input-email" name="email" placeholder="name@domain.com" required="" type="email"/>
+<div class="hidden text-xs text-error mt-1 form-feedback-error" id="err-email">Please enter a valid email address.</div>
+<p class="text-xs text-on-surface-variant mt-1">For written inquiry confirmations.</p>
+</div>
+</div>
+</section>
+<!-- C. Service Details -->
+<section class="space-y-4">
+<div class="border-b border-outline-variant/50 pb-2">
+<h2 class="text-xs font-bold uppercase tracking-wider text-on-surface">Service Details</h2>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1" for="select-category">Service Category *</label>
+<select class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="select-category" name="category" required="">
+<option value="">Select Service Category</option>
+<option value="electrical">Electrical Work</option>
+<option value="plumbing">Plumbing Support</option>
+<option value="maintenance">General Repairs</option>
+</select>
+<div class="hidden text-xs text-error mt-1 form-feedback-error" id="err-category">Please select a service category.</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1" for="textarea-description">Problem Description *</label>
+<textarea class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="textarea-description" name="description" placeholder="Describe the repair needed, specific fixture, or observed symptoms..." required="" rows="3"></textarea>
+<div class="hidden text-xs text-error mt-1 form-feedback-error" id="err-description">Please describe the repair needed.</div>
+</div>
+</div>
+</section>
+<!-- D. Property & Preferred Timing -->
+<section class="space-y-4">
+<div class="border-b border-outline-variant/50 pb-2">
+<h2 class="text-xs font-bold uppercase tracking-wider text-on-surface">Property &amp; Preferred Timing</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-on-surface mb-1" for="input-address">Street Address *</label>
+<input class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="input-address" name="address" placeholder="Street address and unit" required="" type="text"/>
+<div class="hidden text-xs text-error mt-1 form-feedback-error" id="err-address">Please enter your property street address.</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1" for="input-zipcode">5-Digit ZIP Code *</label>
+<input class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface placeholder:text-on-surface-variant/50 focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="input-zipcode" maxlength="5" name="zipcode" pattern="[0-9]{5}" placeholder="ZIP code" required="" type="text"/>
+<div class="hidden text-xs text-error mt-1 form-feedback-error" id="err-zipcode">Please enter a 5-digit ZIP code.</div>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant">Serving Dallas, Fort Worth, Arlington, Plano, Irving, Frisco, and Richardson, Texas.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1" for="input-date">Preferred Date</label>
+<input class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="input-date" name="preferred_date" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-on-surface mb-1" for="select-window">Preferred Time Window</label>
+<select class="w-full bg-surface-container-low/50 border border-outline-variant rounded-lg px-3.5 py-2.5 text-sm text-on-surface focus:bg-surface-container-lowest focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-150 outline-none" id="select-window" name="preferred_window">
+<option selected="" value="flexible">Flexible / First Available</option>
+<option value="morning">Morning (8:00 AM – 12:00 PM)</option>
+<option value="afternoon">Afternoon (12:00 PM – 4:00 PM)</option>
+<option value="late_afternoon">Late Afternoon (4:00 PM – 6:00 PM)</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Submit Button & Reminder -->
+<div class="pt-4 border-t border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<button class="inline-flex items-center justify-center gap-2 text-sm font-semibold bg-primary-container text-on-primary px-8 py-3 rounded-lg hover:bg-primary transition-all duration-150 active:scale-[0.98] shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 min-w-[170px]" id="btn-submit" type="submit">
+<span id="btn-submit-text">Submit Request</span>
+<svg class="hidden animate-spin h-4 w-4 text-white" fill="none" id="btn-submit-spinner" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+</button>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant max-w-sm">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">payments</span>
+<span>Cash-only settlement upon job completion. Submitting does not book or charge an appointment.</span>
+</div>
+</div>
+</form>
+</div>
+</section>
+</div>
+</main>
+<!-- Accessible Submission Confirmation Modal Dialog with Smooth Backdrop & Ease -->
+<div aria-describedby="success-modal-desc" aria-labelledby="success-modal-title" aria-modal="true" class="modal-closed fixed inset-0 z-[100] flex items-center justify-center p-4 bg-on-surface/40 backdrop-blur-sm" id="success-modal" role="dialog">
+<div class="relative w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-2xl border border-outline-variant/70 p-6 sm:p-8 flex flex-col items-center text-center space-y-4 max-h-[90vh] overflow-y-auto" id="modal-container">
+<div class="w-14 h-14 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[34px]">check_circle</span>
+</div>
+<h2 class="text-xl sm:text-2xl font-bold tracking-tight text-on-surface" id="success-modal-title">
+      Request Submitted for Review
+    </h2>
+<p class="text-sm text-on-surface-variant leading-relaxed font-normal" id="success-modal-desc">
+      Thank you for reaching out. We have received your repair request. Please note that submitting this form does not confirm an appointment. Our team will manually review your problem details and follow up directly by phone or email during normal business hours (Mon–Sat, 8:00 AM – 6:00 PM) to discuss scope, pricing, and confirm scheduling.
+    </p>
+<div class="pt-2 w-full">
+<button class="w-full inline-flex items-center justify-center text-sm font-semibold bg-primary-container text-on-primary px-6 py-3 rounded-lg hover:bg-primary transition-all duration-150 active:scale-[0.98] shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" id="btn-modal-ok" onclick="closeSuccessModal()" type="button">
+        OK
+      </button>
+</div>
+</div>
+</div>
+<!-- Unified Shared 3-Column Footer -->
+<footer class="w-full bg-surface-container-low border-t border-outline-variant/60">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+<!-- Column 1: Brand & Summary -->
+<div class="flex flex-col">
+<button class="text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded p-0.5 active:scale-[0.99] transition-transform duration-150" onclick="navigateTo('home')" type="button">
+<span class="text-xl font-bold tracking-tight text-on-surface group-hover:text-primary transition-colors duration-150">CurrentCare</span>
+<span class="text-xs text-on-surface-variant font-medium block mt-0.5 mb-4">Electrical &amp; Home Repairs</span>
+</button>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+            Reliable electrical, plumbing, and minor household repairs for homes and properties across the Dallas–Fort Worth Metroplex.
+          </p>
+</div>
+<!-- Column 2: Navigation -->
+<div>
+<h3 class="text-sm font-bold uppercase tracking-wider text-on-surface mb-4">Navigation</h3>
+<ul class="flex flex-col gap-2.5 text-sm">
+<li><button class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" onclick="navigateTo('home')" type="button">Home</button></li>
+<li><button class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" onclick="navigateTo('home', 'services')" type="button">Services</button></li>
+<li><button class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" onclick="navigateTo('home', 'how-it-works')" type="button">How It Works</button></li>
+<li><button class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" onclick="navigateTo('home', 'service-area')" type="button">Service Area</button></li>
+<li><button class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" onclick="navigateTo('home', 'about')" type="button">About</button></li>
+<li><button class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" onclick="navigateTo('home', 'faq')" type="button">FAQ</button></li>
+<li><button class="text-primary font-semibold hover:underline active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded transition-all duration-150" onclick="navigateTo('service-request')" type="button">Service Request</button></li>
+</ul>
+</div>
+<!-- Column 3: Operations & Settlement Policy -->
+<div class="space-y-4">
+<h3 class="text-sm font-bold uppercase tracking-wider text-on-surface">Operations &amp; Inquiries</h3>
+<div>
+<span class="text-xs font-semibold text-on-surface uppercase tracking-wider block mb-0.5">Operating Hours</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+              Monday–Saturday: 8:00 AM – 6:00 PM<br/>
+<span class="text-secondary text-xs">After-hours emergency requests subject to availability</span>
+</p>
+</div>
+<div>
+<span class="text-xs font-semibold text-on-surface uppercase tracking-wider block mb-0.5">Payment Terms</span>
+<p class="text-sm text-on-surface-variant">Cash-only settlement upon job completion</p>
+</div>
+<div>
+<span class="text-xs font-semibold text-on-surface uppercase tracking-wider block mb-0.5">Inquiry Channel</span>
+<p class="text-sm text-on-surface-variant">
+              Submit all repair and quote inquiries through our online Service Request form.
+            </p>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="mt-12 pt-6 border-t border-outline-variant/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
+<p>© CurrentCare Electrical &amp; Home Repairs. All rights reserved.</p>
+<p class="font-medium">Serving Dallas, Fort Worth, Arlington, Plano, Irving, Frisco, and Richardson, Texas</p>
+</div>
+</div>
+</footer>
+<!-- Unified Vanilla Routing & Interaction Script -->
+<script>
+    // In-page Router with synchronized states
+    function navigateTo(pageId, sectionId) {
+      const pageHome = document.getElementById('page-home');
+      const pageService = document.getElementById('page-service-request');
+      const navBtnHome = document.getElementById('nav-btn-home');
+      const navBtnService = document.getElementById('nav-btn-service-request');
+      const mobNavHome = document.getElementById('mob-nav-home');
+      const mobNavService = document.getElementById('mob-nav-service');
+
+      if (pageId === 'service-request') {
+        pageHome.classList.add('hidden');
+        pageService.classList.remove('hidden');
+
+        // Desktop nav sync
+        navBtnHome.classList.remove('text-primary', 'bg-surface-container-low', 'font-semibold');
+        navBtnHome.classList.add('text-on-surface-variant', 'font-medium');
+        navBtnService.classList.add('text-primary', 'bg-surface-container-low', 'font-semibold');
+        navBtnService.classList.remove('text-on-surface-variant', 'font-medium');
+
+        // Mobile drawer sync
+        if (mobNavHome && mobNavService) {
+          mobNavHome.classList.remove('text-primary', 'bg-surface-container-low', 'font-semibold');
+          mobNavHome.classList.add('text-on-surface-variant', 'font-medium');
+          mobNavService.classList.add('text-primary', 'bg-surface-container-low', 'font-semibold');
+          mobNavService.classList.remove('text-on-surface-variant', 'font-medium');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        pageService.classList.add('hidden');
+        pageHome.classList.remove('hidden');
+
+        // Desktop nav sync
+        navBtnService.classList.remove('text-primary', 'bg-surface-container-low', 'font-semibold');
+        navBtnService.classList.add('text-on-surface-variant', 'font-medium');
+        navBtnHome.classList.add('text-primary', 'bg-surface-container-low', 'font-semibold');
+        navBtnHome.classList.remove('text-on-surface-variant', 'font-medium');
+
+        // Mobile drawer sync
+        if (mobNavHome && mobNavService) {
+          mobNavService.classList.remove('text-primary', 'bg-surface-container-low', 'font-semibold');
+          mobNavService.classList.add('text-on-surface-variant', 'font-medium');
+          mobNavHome.classList.add('text-primary', 'bg-surface-container-low', 'font-semibold');
+          mobNavHome.classList.remove('text-on-surface-variant', 'font-medium');
+        }
+
+        if (sectionId) {
+          setTimeout(() => {
+            const target = document.getElementById(sectionId);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }, 50);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function prefillAndOpenRequest(category) {
+      navigateTo('service-request');
+      const select = document.getElementById('select-category');
+      if (select) {
+        select.value = category;
+      }
+    }
+
+    // Accessible FAQ Accordion using clean grid transition without visual glitch or content leakage
+    function toggleFaq(btn) {
+      const panel = btn.nextElementSibling;
+      const isCurrentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+
+      // Close all accordion panels
+      document.querySelectorAll('.accordion-grid-row').forEach(p => {
+        p.classList.remove('open');
+        p.setAttribute('aria-hidden', 'true');
+        const pBtn = p.previousElementSibling;
+        if (pBtn) {
+          pBtn.setAttribute('aria-expanded', 'false');
+          const pIcon = pBtn.querySelector('.material-symbols-outlined');
+          if (pIcon) pIcon.style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // If clicked item was closed, open it
+      if (!isCurrentlyOpen) {
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden', 'false');
+        btn.setAttribute('aria-expanded', 'true');
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Accessible Mobile Drawer with short transform/opacity transition
+    const navToggle = document.getElementById('mobile-nav-toggle');
+    const navMenu = document.getElementById('mobile-nav-menu');
+    const navIcon = document.getElementById('mobile-nav-icon');
+
+    function toggleMobileMenu(force) {
+      const isHidden = navMenu.classList.contains('drawer-hidden');
+      const shouldOpen = force !== undefined ? force : isHidden;
+      if (shouldOpen) {
+        navMenu.classList.remove('drawer-hidden');
+        navMenu.classList.add('drawer-visible');
+        navToggle.setAttribute('aria-expanded', 'true');
+        if (navIcon) navIcon.textContent = 'close';
+      } else {
+        navMenu.classList.remove('drawer-visible');
+        navMenu.classList.add('drawer-hidden');
+        navToggle.setAttribute('aria-expanded', 'false');
+        if (navIcon) navIcon.textContent = 'menu';
+      }
+    }
+
+    if (navToggle) {
+      navToggle.addEventListener('click', () => toggleMobileMenu());
+    }
+
+    // Accessible Modal Dialog with smooth backdrop blur and entry/exit easing
+    const successModal = document.getElementById('success-modal');
+    const btnModalOk = document.getElementById('btn-modal-ok');
+    const btnSubmit = document.getElementById('btn-submit');
+    const btnSubmitText = document.getElementById('btn-submit-text');
+    const btnSubmitSpinner = document.getElementById('btn-submit-spinner');
+
+    function openSuccessModal() {
+      if (successModal) {
+        successModal.classList.remove('modal-closed');
+        successModal.classList.add('modal-open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+          if (btnModalOk) btnModalOk.focus();
+        }, 150);
+      }
+    }
+
+    function closeSuccessModal() {
+      if (successModal) {
+        successModal.classList.remove('modal-open');
+        successModal.classList.add('modal-closed');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          if (btnSubmit) {
+            btnSubmit.focus();
+          }
+        }, 220);
+      }
+    }
+
+    // Close modal on clicking backdrop
+    if (successModal) {
+      successModal.addEventListener('click', (e) => {
+        if (e.target === successModal) {
+          closeSuccessModal();
+        }
+      });
+    }
+
+    // Global Escape Key Listener for modal & mobile nav
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (successModal && successModal.classList.contains('modal-open')) {
+          closeSuccessModal();
+        } else if (navMenu && navMenu.classList.contains('drawer-visible')) {
+          toggleMobileMenu(false);
+          if (navToggle) navToggle.focus();
+        }
+      }
+    });
+
+    // Form submission validation & loading feedback
+    function handleCleanSubmit() {
+      const fullname = document.getElementById('input-fullname');
+      const phone = document.getElementById('input-phone');
+      const email = document.getElementById('input-email');
+      const category = document.getElementById('select-category');
+      const description = document.getElementById('textarea-description');
+      const address = document.getElementById('input-address');
+      const zipcode = document.getElementById('input-zipcode');
+
+      let isValid = true;
+
+      // Helper validator
+      function checkField(el, errId, condition) {
+        const errEl = document.getElementById(errId);
+        if (!condition) {
+          if (errEl) errEl.classList.remove('hidden');
+          el.classList.add('border-error');
+          isValid = false;
+        } else {
+          if (errEl) errEl.classList.add('hidden');
+          el.classList.remove('border-error');
+        }
+      }
+
+      checkField(fullname, 'err-fullname', fullname.value.trim().length > 1);
+      checkField(phone, 'err-phone', phone.value.trim().length >= 7);
+      checkField(email, 'err-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+      checkField(category, 'err-category', category.value !== "");
+      checkField(description, 'err-description', description.value.trim().length > 3);
+      checkField(address, 'err-address', address.value.trim().length > 3);
+      checkField(zipcode, 'err-zipcode', /^[0-9]{5}$/.test(zipcode.value.trim()));
+
+      if (!isValid) return;
+
+      // Show spinner feedback on button
+      if (btnSubmitText && btnSubmitSpinner) {
+        btnSubmitText.textContent = 'Submitting...';
+        btnSubmitSpinner.classList.remove('hidden');
+        btnSubmit.disabled = true;
+      }
+
+      setTimeout(() => {
+        if (btnSubmitText && btnSubmitSpinner) {
+          btnSubmitText.textContent = 'Submit Request';
+          btnSubmitSpinner.classList.add('hidden');
+          btnSubmit.disabled = false;
+        }
+        openSuccessModal();
+      }, 450);
+    }
+  </script>
+</body></html>

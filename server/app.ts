@@ -19,6 +19,11 @@ import type {
   StoredServiceRequestRecord,
   TurnstileVerifier,
 } from './types.ts';
+import {
+  buildRobotsTxt,
+  buildSitemapXml,
+  resolvePublicOrigin,
+} from './seo.ts';
 
 export interface AppDependencies {
   turnstileVerifier: TurnstileVerifier;
@@ -158,6 +163,23 @@ export function createApiApp(deps: AppDependencies): express.Express {
     res.locals.correlationId = correlationId;
     res.setHeader('X-Correlation-Id', correlationId);
     next();
+  });
+
+  // Crawler directives & sitemap
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const origin = resolvePublicOrigin(req);
+    res
+      .status(200)
+      .type('text/plain; charset=utf-8')
+      .send(buildRobotsTxt(origin));
+  });
+
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const origin = resolvePublicOrigin(req) ?? 'http://localhost:3000';
+    res
+      .status(200)
+      .type('application/xml; charset=utf-8')
+      .send(buildSitemapXml(origin));
   });
 
   // Content-Type guard for JSON API mutations

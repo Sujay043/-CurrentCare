@@ -596,6 +596,7 @@ export default function ServiceRequestPage({
   return (
     <div
       id="page-service-request"
+      aria-hidden={!isActive}
       className={`page-view ${isActive ? 'block' : 'hidden'}`}
     >
       {/* Service Request Header / Intro */}

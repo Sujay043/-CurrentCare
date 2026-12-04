@@ -81,7 +81,11 @@ export default function HomePage({
   const showHeroImage = Boolean(HERO_IMAGE_PATH) && !heroImageFailed;
 
   return (
-    <div id="page-home" className={`page-view ${isActive ? 'block' : 'hidden'}`}>
+    <div
+      id="page-home"
+      aria-hidden={!isActive}
+      className={`page-view ${isActive ? 'block' : 'hidden'}`}
+    >
       {/* Hero Section */}
       <section className="w-full py-16 md:py-20 lg:py-24 bg-surface border-b border-outline-variant/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

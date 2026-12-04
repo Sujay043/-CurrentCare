@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import HomePage from './components/HomePage';
@@ -13,13 +13,33 @@ import type {
   PageView,
   ServiceCategory,
 } from './types/currentcare';
+import {
+  getInitialViewFromPathname,
+  syncDocumentSeo,
+} from './utils/seo';
 
 export default function App() {
-  const [activeView, setActiveView] = useState<PageView>('home');
+  const [activeView, setActiveView] = useState<PageView>(() =>
+    typeof window !== 'undefined'
+      ? getInitialViewFromPathname(window.location.pathname)
+      : 'home'
+  );
   const [prefilledCategory, setPrefilledCategory] = useState<
     ServiceCategory | ''
   >('');
   const [prefillNonce, setPrefillNonce] = useState(0);
+
+  useEffect(() => {
+    syncDocumentSeo(activeView);
+  }, [activeView]);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setActiveView(getInitialViewFromPathname(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const getScrollBehavior = (): ScrollBehavior => {
     if (
@@ -34,6 +54,7 @@ export default function App() {
   const handleNavigate = useCallback(
     (view: PageView, sectionId?: HomeSectionId) => {
       setActiveView(view);
+      syncDocumentSeo(view, { updateHistory: true });
       const behavior = getScrollBehavior();
 
       if (view === 'home' && sectionId) {
@@ -55,6 +76,7 @@ export default function App() {
     setPrefilledCategory(category);
     setPrefillNonce((prev) => prev + 1);
     setActiveView('service-request');
+    syncDocumentSeo('service-request', { updateHistory: true });
     const behavior = getScrollBehavior();
 
     window.requestAnimationFrame(() => {
